@@ -44,3 +44,11 @@ Referências oficiais
 - [Preços e limites do D1](https://developers.cloudflare.com/d1/platform/pricing/)
 - [Configuração Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Validação de JWT do Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+
+## Kiwify
+
+A Central privada recebe eventos de compra aprovada, reembolso e chargeback do e-book Negócio Inteligente. No Worker privado, configure como segredos KIWIFY_CLIENT_ID, KIWIFY_CLIENT_SECRET, KIWIFY_ACCOUNT_ID e KIWIFY_WEBHOOK_TOKEN. Configure KIWIFY_PRODUCT_ID com o UUID do produto na Kiwify. Use o mesmo token longo e aleatório no formulário do webhook e no Worker.
+
+No Cloudflare Access, permita requisições externas somente no caminho /integrations/kiwify para o webhook. A rota valida a assinatura e consulta a venda na API antes de gravar no D1. O botão Verificar conexão Kiwify, em Produtos digitais, testa a autenticação e a permissão de leitura de Produtos.
+
+A compra aprovada em BRL alimenta Contas a receber pelo valor líquido informado pela Kiwify. A Central registra uma vez por pedido. Um estorno comunicado antes da liquidação retira o recebível. Quando o recebível já foi liquidado, a conciliação do estorno é manual. A sincronização cobre novas notificações do e-book. A importação de histórico e a conciliação automática dos repasses ainda não estão disponíveis.

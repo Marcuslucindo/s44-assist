@@ -1,8 +1,9 @@
+import { addKiwifySalesCount, checkKiwify, handleKiwify, type KiwifyEnv } from './kiwify';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { empty, modules, publicDeck, validate, type Item, type Kind, type PublicDeck } from '../src/model';
 import { liveHtml } from '../src/live';
 
-interface Env {
+interface Env extends KiwifyEnv {
   DB: D1Database;
   ASSETS: Fetcher;
   APP_MODE: 'demo' | 'private';
@@ -34,6 +35,7 @@ export default {
   async fetch(request:Request,env:Env):Promise<Response> {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === '/integrations/kiwify' && env.APP_MODE === 'private') return handleKiwify(request, env);
     const share = path.match(/^\/live\/([a-f0-9-]{36})$/);
     if (share && request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload FROM shares WHERE token = ?').bind(share[1]).first<{payload:string}>();
@@ -46,6 +48,9 @@ export default {
     if (request.method !== 'GET' && request.headers.get('Origin') !== url.origin) return json({error:'Origem inválida.'},403);
 
     try {
+      if (path === '/api/kiwify/status' && request.method === 'GET') {
+        try { return json(await checkKiwify(env)); } catch (error) { return json({error:error instanceof Error && error.message.includes('Kiwify') ? error.message : 'Não foi possível consultar a Kiwify.'},502); }
+      }
       if (path === '/api/data' && request.method === 'GET') {
         const [clients, records] = await env.DB.batch<{kind?:Kind;data:string}>([
           env.DB.prepare('SELECT data FROM clients ORDER BY updated_at DESC,id'),
@@ -54,6 +59,7 @@ export default {
         const data = empty();
         data.clients = clients.results.map(row=>JSON.parse(row.data));
         for (const row of records.results) if (row.kind && Object.hasOwn(data,row.kind)) data[row.kind].push(JSON.parse(row.data));
+        await addKiwifySalesCount(env.DB, data.products);
         return json(data);
       }
 

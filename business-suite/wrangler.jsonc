@@ -3,7 +3,7 @@
   "name": "s44-assist-business-suite-demo",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-29",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/live/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/live/*", "/integrations/kiwify"] },
   "vars": { "APP_MODE": "demo" },
   "d1_databases": [{ "binding": "DB", "database_name": "s44-assist-suite-demo", "database_id": "ec3e6c76-194b-4ffa-9bca-89b82ead137e", "migrations_dir": "migrations" }]
 }
