@@ -13,18 +13,26 @@ export interface KiwifyEnv {
 }
 
 async function request(env:KiwifyEnv, path:string) {
-  const {KIWIFY_CLIENT_ID,KIWIFY_CLIENT_SECRET,KIWIFY_ACCOUNT_ID}=env;
-  if(!KIWIFY_CLIENT_ID||!KIWIFY_CLIENT_SECRET||!KIWIFY_ACCOUNT_ID) throw new Error('Credenciais da Kiwify pendentes.');
-  const oauth=await fetch(api+'/oauth/token',{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),body:new URLSearchParams({client_id:KIWIFY_CLIENT_ID,client_secret:KIWIFY_CLIENT_SECRET})});
-  if(!oauth.ok)throw new Error('A Kiwify recusou a autenticação.');
-  const token=(await oauth.json<{access_token?:string}>()).access_token;
-  if(!token)throw new Error('Resposta OAuth inválida.');
-  return fetch(api+path,{redirect:'error',signal:AbortSignal.timeout(8000),headers:{Authorization:'Bearer '+token,'x-kiwify-account-id':KIWIFY_ACCOUNT_ID}});
+  const clientId=env.KIWIFY_CLIENT_ID?.trim(), clientSecret=env.KIWIFY_CLIENT_SECRET?.trim(), accountId=env.KIWIFY_ACCOUNT_ID?.trim();
+  if(!clientId||!clientSecret||!accountId) throw new Error('Credenciais da Kiwify pendentes.');
+  if(!/^[!-~]+$/.test(accountId)) throw new Error('Account ID da Kiwify inválido. Copie apenas o valor da conta.');
+  let oauth:Response;
+  try {
+    oauth=await fetch(api+'/oauth/token',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:clientId,client_secret:clientSecret}).toString()});
+  } catch {throw new Error('Falha de conexão com a Kiwify na etapa OAuth.');}
+  if(!oauth.ok)throw new Error('A Kiwify recusou a autenticação OAuth (HTTP '+oauth.status+').');
+  let token:string|undefined;
+  try {token=(await oauth.json<{access_token?:string}>()).access_token;}
+  catch {throw new Error('A resposta OAuth da Kiwify não veio em JSON.');}
+  if(!token||!/^[!-~]+$/.test(token))throw new Error('A Kiwify não retornou um token OAuth válido.');
+  try {
+    return await fetch(api+path,{redirect:'manual',signal:AbortSignal.timeout(8000),headers:{Authorization:'Bearer '+token,'x-kiwify-account-id':accountId}});
+  } catch {throw new Error('Falha de conexão com a Kiwify na consulta de dados.');}
 }
 
 export async function checkKiwify(env:KiwifyEnv) {
   const result=await request(env,'/products?page_size=1');
-  if(!result.ok) throw new Error('A chave não conseguiu consultar produtos na Kiwify.');
+  if(!result.ok) throw new Error('A Kiwify recusou a consulta de produtos (HTTP '+result.status+').');
   return {connected:true,webhookConfigured:Boolean(env.KIWIFY_WEBHOOK_TOKEN && env.KIWIFY_PRODUCT_ID)};
 }
 
