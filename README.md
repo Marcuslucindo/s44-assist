@@ -87,3 +87,7 @@ Este repositório não concede licença de reutilização da marca ou dos materi
 - [ ] Validar posicionamento e catálogo de serviços.
 - [ ] Documentar tipografia, área de proteção e tamanho mínimo com base no logo real.
 - [ ] Produzir exportações e aplicações de social media a partir do desenho aprovado.
+
+## Business Suite
+
+MVP comercial em React e Cloudflare Workers/D1. Consulte [execução, arquitetura e publicação](business-suite/README.md).
