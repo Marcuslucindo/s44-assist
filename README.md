@@ -1,23 +1,25 @@
-# S44 Assist
+# Capitani Lab — Intelligent Solutions
+
+Capitani Lab Assist, anteriormente S44 Assist.
 
 **Tecnologia que resolve.**  
-Design • Tecnologia • Soluções Inteligentes
+Design • Tecnologia • Automação
 
-Repositório de identidade, comunicação e materiais da S44 Assist.
+Repositório de identidade, comunicação e materiais do Capitani Lab Assist.
 
 ## Posicionamento
 
-A S44 Assist conecta design, tecnologia e soluções inteligentes para tornar problemas do dia a dia mais simples de resolver. A comunicação deve transmitir clareza, competência, proximidade e foco em resultados práticos.
+O Capitani Lab Assist conecta design, tecnologia e soluções inteligentes para tornar problemas do dia a dia mais simples de resolver. A comunicação deve transmitir clareza, competência, proximidade e foco em resultados práticos.
 
-Este texto consolida uma proposta editorial a partir do briefing disponível. O nome, slogan, assinatura e famílias de cores foram definidos no pedido; o catálogo de serviços e os códigos cromáticos abaixo são propostas para validação.
+Este texto consolida uma proposta editorial a partir do briefing disponível. O catálogo de serviços é uma proposta para validação.
 
 ## Identidade verbal
 
-- **Nome:** S44 Assist.
+- **Nome:** Capitani Lab Assist.
 - **Slogan:** Tecnologia que resolve.
-- **Assinatura:** Design • Tecnologia • Soluções Inteligentes.
+- **Assinatura:** Intelligent Solutions.
 - **Tom:** direto, acessível, seguro e orientado à solução.
-- **Exemplo:** “Sua ideia precisa sair do papel? A S44 Assist conecta design e tecnologia para resolver.”
+- **Exemplo:** “Sua ideia precisa sair do papel? O Capitani Lab Assist conecta design e tecnologia para resolver.”
 
 ## Serviços — proposta de organização
 
@@ -29,21 +31,20 @@ Confirmar escopo, condições comerciais e capacidade de atendimento antes de di
 
 ## Paleta principal
 
-| Cor | HEX proposto | Aplicação |
+| Cor | HEX | Aplicação |
 | --- | --- | --- |
-| Preto | `#0B0B0B` | Fundos e presença institucional |
-| Grafite | `#252525` | Superfícies e apoio |
-| Laranja | `#FF6A00` | Destaques e chamadas |
+| Preto | `#150D0A` | Fundos e presença institucional |
+| Laranja | `#E7792D` | Destaques e chamadas |
 | Branco | `#FFFFFF` | Leitura e áreas de respiro |
 
-Os valores são uma especificação inicial, não uma extração das imagens originais. Validar com a prancha assim que ela estiver disponível. Usar branco sobre preto/grafite para textos corridos; testar contraste em cada aplicação. Laranja deve funcionar como destaque, com atenção à legibilidade de textos pequenos.
+Use branco sobre o fundo escuro para textos corridos. Use laranja para destaques e confira a legibilidade de textos pequenos.
 
 ## Variações cromáticas
 
-- **Principal escura:** preto/grafite, texto branco e destaque laranja.
-- **Principal clara:** branco, texto preto/grafite e destaque laranja.
+- **Principal escura:** preto, texto branco e destaque laranja.
+- **Principal clara:** branco, texto preto e destaque laranja.
 - **Monocromática positiva:** preto sobre branco.
-- **Monocromática negativa:** branco sobre preto/grafite.
+- **Monocromática negativa:** branco sobre preto.
 - **Alternativa inspirada nas cores Ferrari:** vermelho `#D40000`, amarelo `#FFD400`, preto `#0B0B0B` e branco `#FFFFFF`. Estes códigos são aproximações propostas, não especificações oficiais Ferrari. A alternativa deve manter o desenho original da S44 Assist, sem símbolos, emblemas ou associação institucional com a Ferrari. Não substitui a paleta principal.
 
 ## Estrutura
@@ -83,7 +84,7 @@ Este repositório não concede licença de reutilização da marca ou dos materi
 ## Próximos passos
 
 - [ ] Recuperar a prancha original, logo aprovado e variantes cromáticas.
-- [ ] Conferir os códigos de cores com os arquivos originais.
+- [x] Conferir os códigos da paleta principal com a referência original.
 - [ ] Validar posicionamento e catálogo de serviços.
 - [ ] Documentar tipografia, área de proteção e tamanho mínimo com base no logo real.
 - [ ] Produzir exportações e aplicações de social media a partir do desenho aprovado.
