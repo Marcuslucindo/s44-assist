@@ -1,5 +1,7 @@
 # Capitani Lab — Intelligent Solutions
 
+<img src="https://s44-assist-portfolio.studio44design-br.workers.dev/capitani-lab-logo.jpg" alt="Capitani Lab — Intelligent Solutions" width="220">
+
 Capitani Lab Assist, anteriormente S44 Assist.
 
 **Tecnologia que resolve.**  
